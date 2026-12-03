@@ -7,6 +7,7 @@ from rest_framework.response import Response
 
 from core.exceptions import ValidationError
 from core.mixins import CascadeFilterMixin, ModelPKMixin, NoPaginationMixin, auto_tag_schema_view
+from core.permission import AdminOrReadOnly
 from core.schema import error_response
 
 from . import services
@@ -260,7 +261,7 @@ class AsistenciaEncuentroViewSet(CascadeFilterMixin, ModelPKMixin, viewsets.Mode
     tags=['talleres'],
     description=(
         'Roster del encuentro con una fila por persona activa. `justificada` es true solo para el estado '
-        '"Ausente" cuando un evento de la persona cubre la fecha del encuentro.'
+        '"Ausente" cuando un evento de la persona cubre la fecha o el encuentro tiene al menos un factor global asociado.'
     ),
     responses={
         200: RosterAsistenciaSerializer(many=True),
@@ -287,7 +288,8 @@ class RosterEncuentroAsistenciasView(NoPaginationMixin, GenericAPIView):
 @extend_schema(
     tags=['talleres'],
     description=(
-        'Pacientes activos con ausencia injustificada en los últimos tres encuentros que registran asistencias. '
+        'Pacientes activos con ausencia injustificada —no cubierta por un evento personal ni por un factor global— '
+        'en los últimos tres encuentros que registran asistencias. '
         'Devuelve un array plano con el detalle de los tres encuentros evaluados.'
     ),
     responses={
@@ -333,7 +335,7 @@ class FactorGlobalViewSet(NoPaginationMixin, ModelPKMixin, viewsets.ModelViewSet
     app_tag = 'talleres'
     manager = FactorGlobal.objects
     serializer_class = FactorGlobalSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AdminOrReadOnly]
 
 
 @auto_tag_schema_view
