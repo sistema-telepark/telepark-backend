@@ -74,7 +74,10 @@ class RosterAsistenciaSerializer(serializers.Serializer):
     persona_ep = serializers.IntegerField()
     estado = serializers.CharField()
     justificada = serializers.BooleanField(
-        help_text='True solo cuando el estado es "Ausente" y un evento de la persona cubre la fecha del encuentro.'
+        help_text=(
+            'True solo cuando el estado es "Ausente" y la fecha está cubierta por un evento personal '
+            'o el encuentro tiene al menos un factor global asociado.'
+        )
     )
 
 
