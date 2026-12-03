@@ -278,8 +278,9 @@ class VinculoViewSet(NoPaginationMixin, ModelPKMixin, viewsets.ModelViewSet):
 @extend_schema(
     tags=['personas'],
     description=(
-        'Reemplaza el orden de contacto de los vínculos del paciente. El body debe incluir exactamente los '
-        'vínculos del paciente en el orden deseado (posiciones 1..N).'
+        'Reemplaza el orden de contacto de los vínculos asociados a personas activas. El body debe incluir '
+        'exactamente esos vínculos del paciente en el orden deseado (posiciones 1..N). Los vínculos de '
+        'personas inactivas quedan sin orden (orden_contacto = null).'
     ),
     request=VinculoOrdenSerializer,
     responses={
