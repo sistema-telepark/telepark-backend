@@ -276,7 +276,7 @@ class RosterEncuentroAsistenciasView(NoPaginationMixin, GenericAPIView):
     def get(self, request, encuentro_pk):
         try:
             encuentro_id = int(encuentro_pk)
-        except TypeError, ValueError:
+        except (TypeError, ValueError):
             raise ValidationError('El identificador del encuentro debe ser numérico') from None
         encuentro = Encuentro.objects.filter(pk=encuentro_id).first()
         if encuentro is None:
