@@ -36,7 +36,7 @@ class PersonaEPSubresourceMixin:
     def validar_persona_ep(self, persona_ep_pk):
         try:
             persona_id = int(persona_ep_pk)
-        except TypeError, ValueError:
+        except (TypeError, ValueError):
             raise DomainValidationError('El identificador de la persona debe ser numérico') from None
         # `apps.get_model` evita el import circular core → personas.
         PersonaEP = apps.get_model('personas', 'PersonaEP')
