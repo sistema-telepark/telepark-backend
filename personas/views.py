@@ -278,14 +278,15 @@ class VinculoViewSet(NoPaginationMixin, ModelPKMixin, viewsets.ModelViewSet):
 @extend_schema(
     tags=['personas'],
     description=(
-        'Reemplaza el orden de contacto de los vínculos asociados a personas activas. El body debe incluir '
-        'exactamente esos vínculos del paciente en el orden deseado (posiciones 1..N). Los vínculos de '
-        'personas inactivas quedan sin orden (orden_contacto = null).'
+        'Reemplaza la secuencia de prioridades del paciente. En "prioritarios" envíe los IDs de los vínculos '
+        'asociados a personas activas en el orden deseado (posiciones consecutivas desde 1). Los vínculos '
+        'activos omitidos y los asociados a personas inactivas quedan sin prioridad '
+        '(orden_contacto = null). Una lista vacía quita la prioridad a todos.'
     ),
     request=VinculoOrdenSerializer,
     responses={
         204: OpenApiResponse(description='Orden de contacto actualizado'),
-        400: error_response(400, 'Payload inválido o identificador de persona no numérico'),
+        400: error_response(400, 'Payload inválido, ID repetido/no asociado o persona no numérica'),
         401: error_response(401, 'No autenticado'),
         404: error_response(404, 'PersonaEP no encontrada'),
     },
@@ -299,7 +300,7 @@ class PersonaEPVinculosOrdenView(PersonaEPSubresourceMixin, GenericAPIView):
         self.validar_persona_ep(persona_ep_pk)
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        reordenar_vinculos(int(persona_ep_pk), serializer.validated_data['vinculos'])
+        reordenar_vinculos(int(persona_ep_pk), serializer.validated_data['prioritarios'])
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
