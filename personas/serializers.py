@@ -73,11 +73,11 @@ class VinculoAnidadoSerializer(StrictModelSerializer):
 
 
 class VinculoOrdenSerializer(StrictSerializer):
-    vinculos = serializers.ListField(child=serializers.IntegerField(min_value=1), allow_empty=True)
+    prioritarios = serializers.ListField(child=serializers.IntegerField(min_value=1), allow_empty=True)
 
-    def validate_vinculos(self, value):
+    def validate_prioritarios(self, value):
         if len(value) != len(set(value)):
-            raise serializers.ValidationError('La secuencia no puede repetir vínculos.')
+            raise serializers.ValidationError('La lista de vínculos prioritarios no puede repetir IDs.')
         return value
 
 
